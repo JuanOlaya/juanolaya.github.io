@@ -48,7 +48,19 @@ Por si más adelante se quisiera adoptar un nombre más de marca en lugar del de
 
 ---
 
-## 4. Reglas de tienda y publicación en Windows
+## 4. Logo e identidad visual
+
+* **Archivo vectorial oficial (SVG):** `images/german_weave_logo.svg` (`512×512`, esquinas redondeadas `rx="112"`).
+* **Estilo definido:** **Minimalista sin bordes** — 3 bandas diagonales entrelazadas (tejido alterno arriba/abajo) con separaciones limpias en crema (`8px`).
+* **Paleta de colores:**
+  * Fondo crema cálido: `#FAF8F5`
+  * Negro carbón: `#18181B`
+  * Rojo vibrante: `#DC2626`
+  * Dorado cálido: `#F59E0B`
+
+---
+
+## 5. Reglas de tienda y publicación en Windows
 
 * **Google Play Store:** límite estricto de **30 caracteres** en el título y **80 caracteres** en la descripción corta.
 * **Windows:** el botón *"Install on Windows"* de Google Play corresponde a **Google Play Games on PC** (exclusivo para juegos, no aplica a apps educativas). Con el stack actual (**HTML, CSS y JavaScript** + `manifest.json` PWA), las opciones válidas para Windows son **PWA / PWABuilder (Microsoft Store)**, **Tauri** (`.exe`/`.msi` ligero) o **Electron**.
