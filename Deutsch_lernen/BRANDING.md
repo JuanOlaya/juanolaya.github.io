@@ -4,17 +4,23 @@ Decisiones de marca, nombre en tiendas, historial de nombres descartados y estra
 
 ---
 
-## 1. Nombre seleccionado (temporal)
+## 1. Nombre más opcionado (candidato principal)
 
-* **Título en Google Play:** `German in Cards: A1–B1` *(22 / 30 caracteres)*
-* **Nombre corto bajo el icono (`app_name`):** `German in Cards`
-* **Actualización futura planificada:** `German in Cards: A1–B2` *(22 / 30 caracteres)*
+* **Título en Google Play:** `German Weave: A1-B1 Cards` *(25 / 30 caracteres)*
+* **Nombre corto bajo el icono (`app_name`):** `German Weave`
+* **Actualización futura planificada:** `German Weave: A1-B2 Cards` *(25 / 30 caracteres)*
 * **Descripción corta sugerida (≤ 80 car.):** `Master German verbs, adjectives & nouns by level with flashcards.` *(65 car.)*
 
-### Por qué se elige temporalmente
+### Por qué es el más opcionado
+* **Libre en Google Play e internet:** verificado sin apps activas (`German Weave` / `GermanWeave`) ni academias con ese nombre.
 * Entra con holgura dentro del límite de **30 caracteres** de Google Play.
-* Al ser descriptivo, **no choca** con marcas comerciales ni academias existentes.
-* Permite actualizar el rango (`A1–B1` → `A1–B2`) directamente en Google Play Console sin cambiar el nombre bajo el icono ni perder descargas o reseñas.
+* Tiene identidad de marca propia (`German Weave`) combinada con las palabras clave (`A1-B1`, `Cards`).
+* Permite actualizar el rango (`A1-B1` → `A1-B2`) directamente en Google Play Console sin cambiar el nombre bajo el icono ni perder descargas o reseñas.
+* *Notas a tener en cuenta:* en aprendizaje de idiomas existe la técnica *"Diglot Weave"* (mezclar palabras en textos) y *"Weave"* puede requerir un poco más de atención al escribirse de memoria para no nativos en inglés.
+
+### Opción descriptiva de respaldo (temporal anterior)
+* **Título en Google Play:** `German in Cards: A1–B1` *(22 / 30 caracteres — icono: `German in Cards`, futuro upgrade: `A1–B2`)*
+* No choca con marcas comerciales ni academias existentes al ser puramente descriptivo.
 
 ---
 
