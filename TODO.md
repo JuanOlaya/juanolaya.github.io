@@ -87,3 +87,5 @@ Este documento recopila los proyectos retirados temporalmente de la sección de 
 
 * **GitHub Actions**
   - [ ] Hacer un curso de **GitHub Actions** para entender bien cómo GitHub levanta una máquina virtual temporal por cada issue (runners efímeros, triggers por evento/etiqueta, secretos y automatización de flujos/agentes).
+* **NVIDIA NemoClaw (`https://github.com/NVIDIA/NemoClaw`)**
+  - [ ] Evaluar y probar **NVIDIA NemoClaw** sobre **WSL 2 (Ubuntu)** para ejecutar agentes autónomos (OpenClaw, Hermes o LangChain Deep Agents) dentro de sandboxes aislados con **NVIDIA OpenShell**, políticas de red e inferencia gestionada.
