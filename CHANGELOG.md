@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.16.0](https://github.com/JuanOlaya/juanolaya.github.io/compare/v0.15.0...v0.16.0) (2026-12-01)
+
+
+### Features
+
+* **Deutsch_lernen:** add minimalist German Weave SVG logo and update BRANDING.md ([331c09e](https://github.com/JuanOlaya/juanolaya.github.io/commit/331c09e41ad61422a539c4e994d04410cc27e2c0))
+* **EurekaWall/pixelGrid:** add 9-color default palette, align shapes/actions right, and iconify background button ([03d4398](https://github.com/JuanOlaya/juanolaya.github.io/commit/03d439814f07105b6fdea8145956e15d0dec0b58))
+* **EurekaWall/pixelGrid:** square hit testing, 8-color palette, remove header, top-to-bottom eraser ([90f20f1](https://github.com/JuanOlaya/juanolaya.github.io/commit/90f20f176f157e9ca2dfe686dce2d61aacbf1da7))
+* **home:** add Processing-style floating sketch controls popover ([2d3b0dc](https://github.com/JuanOlaya/juanolaya.github.io/commit/2d3b0dc32f750b8fb09abb89b44626eefe245220))
+
 ## [0.15.0](https://github.com/JuanOlaya/juanolaya.github.io/compare/v0.14.0...v0.15.0) (2026-11-13)
 
 
