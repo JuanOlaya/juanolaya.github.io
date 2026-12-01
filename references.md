@@ -2,6 +2,8 @@
 
 ## VPS y entornos en la nube
 
+> Ver también la comparativa detallada de 21 opciones gratuitas en [free_vps_options.md](./free_vps_options.md) (fuente: [freevps.surge.sh](https://freevps.surge.sh/)).
+
 ### Gratuitos (con límites o verificación de tarjeta)
 * **Google Cloud Shell** — Entorno Linux temporal en la nube (2 vCPU, 8 GB RAM, 5 GB persistentes en `$HOME`, 50 h/semana, sin tarjeta). Útil para desarrollo bajo demanda; no funciona 24/7 porque se apaga por inactividad.
 * **Oracle Cloud Free Tier** — Instancias ARM permanentes gratis (hasta 4 OCPU y 24 GB RAM). Requiere tarjeta para verificación y depende de disponibilidad por región.
