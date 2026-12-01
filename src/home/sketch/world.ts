@@ -135,13 +135,18 @@ function advanceOrbit(orbit: Orbit, time: number, dt: number): void {
 }
 
 /** Moves everything `dt` seconds forward and updates the trails. */
-export function advanceWorld(world: World, dt: number, noise: Noise): void {
+export function advanceWorld(
+  world: World,
+  dt: number,
+  noise: Noise,
+  trailLifetime: number = TRAIL_LIFETIME,
+): void {
   world.time += dt;
   for (const particle of world.particles) {
     stepMover(particle, targetVelocity(world, particle, noise), dt, STEER_RATE, world.bounds);
     const spacing = Math.max(MIN_RING_SPACING, particle.radius * RING_SPACING_RATIO);
     recordRing(particle.trail, particle.position, particle.radius, world.time, spacing);
-    dropExpired(particle.trail, world.time, TRAIL_LIFETIME);
+    dropExpired(particle.trail, world.time, trailLifetime);
   }
   if (world.orbit) advanceOrbit(world.orbit, world.time, dt);
 }

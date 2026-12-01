@@ -18,7 +18,11 @@ onUnmounted(() => {
   instance?.remove();
 });
 
-defineExpose({ refresh: balls.refresh, setAttractor: balls.setAttractor });
+defineExpose({
+  refresh: balls.refresh,
+  setAttractor: balls.setAttractor,
+  setConfig: balls.setConfig,
+});
 </script>
 
 <template>

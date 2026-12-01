@@ -1,10 +1,15 @@
 import type p5 from 'p5';
+import {
+  DEFAULT_VISUAL_CONFIG,
+  PALETTES,
+  normalizeVisualConfig,
+  type VisualConfig,
+} from './config.ts';
 import { pulseLevel } from './motion.ts';
 import type { Rect } from './orbit.ts';
 import { fadeBucket, ringAlpha, type Trail } from './trail.ts';
 import {
   ORBIT_TRAIL_LIFETIME,
-  TRAIL_LIFETIME,
   advanceWorld,
   createWorld,
   setOrbitTarget,
@@ -13,7 +18,6 @@ import {
 } from './world.ts';
 
 const BACKGROUND_GRAY = 40;
-const RGB: Record<Hue, string> = { orange: '196,130,8', blue: '25,139,198' };
 const ORBIT_ALPHA = 0.2;
 // Rings are stroked in this many opacity steps: a handful of canvas calls per trail instead of one per ring.
 const FADE_STEPS = 8;
@@ -35,6 +39,8 @@ export interface BouncingBalls {
   setAttractor: (rect: Rect | null) => void;
   /** Stops the loop while the tab is hidden, so a background tab costs nothing. */
   setHidden: (hidden: boolean) => void;
+  /** Applies live visual configuration changes (speed, trail lifetime, palette, pause). */
+  setConfig: (patch: Partial<VisualConfig>) => void;
 }
 
 function prefersReducedMotion(): boolean {
@@ -64,34 +70,37 @@ function strokeTrail(ctx: CanvasRenderingContext2D, trail: Trail, now: number, s
   }
 }
 
-function fillPulses(ctx: CanvasRenderingContext2D, world: World): void {
+function fillPulses(ctx: CanvasRenderingContext2D, world: World, rgb: Record<Hue, string>): void {
   world.particles.slice(0, 2).forEach((lead, i) => {
     const level = pulseLevel(world.time, PULSE_PERIOD, PULSE_DURATION, i * (PULSE_PERIOD / 2));
     if (level === 0) return;
-    ctx.fillStyle = `rgba(${RGB[lead.hue]},${PULSE_ALPHA * level})`;
+    ctx.fillStyle = `rgba(${rgb[lead.hue]},${PULSE_ALPHA * level})`;
     ctx.beginPath();
     ctx.arc(lead.position.x, lead.position.y, lead.radius, 0, Math.PI * 2);
     ctx.fill();
   });
 }
 
-function render(p: p5, world: World): void {
+function render(p: p5, world: World, config: VisualConfig): void {
   p.background(BACKGROUND_GRAY);
   const ctx = p.drawingContext as CanvasRenderingContext2D;
   ctx.lineWidth = 1;
   const { time, orbit } = world;
+  const { rgb } = PALETTES[config.palette];
   for (const { trail, hue, alpha } of world.particles) {
-    strokeTrail(ctx, trail, time, { rgb: RGB[hue], peak: alpha, lifetime: TRAIL_LIFETIME });
+    strokeTrail(ctx, trail, time, { rgb: rgb[hue], peak: alpha, lifetime: config.trailLifetime });
   }
-  fillPulses(ctx, world);
+  fillPulses(ctx, world, rgb);
   if (!orbit) return;
   const orbitStyle = { peak: ORBIT_ALPHA, lifetime: ORBIT_TRAIL_LIFETIME };
-  strokeTrail(ctx, orbit.orangeTrail, time, { ...orbitStyle, rgb: RGB.orange });
-  strokeTrail(ctx, orbit.blueTrail, time, { ...orbitStyle, rgb: RGB.blue });
+  strokeTrail(ctx, orbit.orangeTrail, time, { ...orbitStyle, rgb: rgb.orange });
+  strokeTrail(ctx, orbit.blueTrail, time, { ...orbitStyle, rgb: rgb.blue });
 }
 
-function settle(world: World, noise: (x: number, y: number) => number): void {
-  for (let t = 0; t < SETTLE_SECONDS; t += SETTLE_STEP) advanceWorld(world, SETTLE_STEP, noise);
+function settle(world: World, noise: (x: number, y: number) => number, trailLifetime: number): void {
+  for (let t = 0; t < SETTLE_SECONDS; t += SETTLE_STEP) {
+    advanceWorld(world, SETTLE_STEP, noise, trailLifetime);
+  }
 }
 
 /**
@@ -101,14 +110,22 @@ function settle(world: World, noise: (x: number, y: number) => number): void {
 export function createBouncingBalls(): BouncingBalls {
   let p: p5 | undefined;
   let world: World | undefined;
+  let config: VisualConfig = { ...DEFAULT_VISUAL_CONFIG };
+  let tabHidden = false;
   const reduced = prefersReducedMotion();
   const noise = (x: number, y: number) => p?.noise(x, y) ?? 0.5;
   const random = (min: number, max: number) => p?.random(min, max) ?? min;
   const bounds = () => ({ width: p?.width ?? 0, height: p?.height ?? 0 });
 
+  const syncLoop = () => {
+    if (!p) return;
+    if (reduced || tabHidden || config.paused) p.noLoop();
+    else p.loop();
+  };
+
   const start = () => {
     world = createWorld(bounds(), random);
-    if (reduced) settle(world, noise);
+    if (reduced) settle(world, noise, config.trailLifetime);
   };
   const sketch = (instance: p5) => {
     p = instance;
@@ -116,30 +133,38 @@ export function createBouncingBalls(): BouncingBalls {
       instance.createCanvas(instance.windowWidth, instance.windowHeight);
       instance.pixelDensity(Math.min(window.devicePixelRatio || 1, MAX_PIXEL_DENSITY));
       start();
-      if (reduced) instance.noLoop();
+      syncLoop();
     };
     instance.windowResized = () => {
       instance.resizeCanvas(instance.windowWidth, instance.windowHeight);
       if (world) world.bounds = bounds();
+      if (reduced || config.paused) instance.redraw();
     };
     instance.draw = () => {
       if (!world) return;
-      if (!reduced) advanceWorld(world, Math.min(instance.deltaTime / 1000, MAX_STEP_SECONDS), noise);
-      render(instance, world);
+      if (!reduced && !config.paused) {
+        const dt = Math.min(instance.deltaTime / 1000, MAX_STEP_SECONDS) * config.speed;
+        advanceWorld(world, dt, noise, config.trailLifetime);
+      }
+      render(instance, world, config);
     };
   };
   const refresh = () => {
     if (!p) return;
     start();
-    if (reduced) p.redraw();
+    if (reduced || config.paused) p.redraw();
   };
   const setAttractor = (rect: Rect | null) => {
     if (world && !reduced) setOrbitTarget(world, rect);
   };
   const setHidden = (hidden: boolean) => {
-    if (!p || reduced) return;
-    if (hidden) p.noLoop();
-    else p.loop();
+    tabHidden = hidden;
+    syncLoop();
   };
-  return { sketch, refresh, setAttractor, setHidden };
+  const setConfig = (patch: Partial<VisualConfig>) => {
+    config = normalizeVisualConfig(patch, config);
+    syncLoop();
+    if (p && (reduced || config.paused)) p.redraw();
+  };
+  return { sketch, refresh, setAttractor, setHidden, setConfig };
 }
