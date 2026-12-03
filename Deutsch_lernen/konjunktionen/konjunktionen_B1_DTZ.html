@@ -1503,7 +1503,6 @@
                     <div class="level-footer inf compact-rule">Regla: pregunta indirecta → verbo al final</div>
                 </div>
             </div>
-            </div>
         </section>
 
         <!-- RULES MOVED TO BOTTOM -->
@@ -1767,6 +1766,40 @@
                         <strong style="color: var(--level-a1);">2. OB (Duda / Pregunta Indirecta)</strong>
                         <p style="margin: 5px 0;">"Si es que..." / "Whether". Solo para preguntas de Sí/No.</p>
                         <p style="margin: 5px 0; font-style: italic;">"Ich weiß nicht, <strong>ob</strong> er kommt."</p>
+                        <p style="margin: 0; font-size: 0.85rem; color: var(--text-muted);">(No sé SI vendrá - Duda)</p>
+                    </div>
+
+                    <p style="margin-top: 15px;"><strong>Regla simple:</strong></p>
+                    <ul style="padding-left: 20px;">
+                        <li>¿Es una condición? → <strong>WENN</strong></li>
+                        <li>¿Es una duda de Sí/No? → <strong>OB</strong></li>
+                    </ul>
+                </div>
+            `
+        };
+
+        function openWordModal(row) {
+            // Get data from attributes
+            const word = row.getAttribute('data-word');
+            const trans = row.getAttribute('data-trans');
+            const example = row.getAttribute('data-example');
+            const exampleEs = row.getAttribute('data-example-es');
+            const tag = row.getAttribute('data-tag');
+            const tagClass = row.getAttribute('data-tag-class');
+            const wordType = wordTypes[word] || 'Conector';
+            const level = getRowLevel(row);
+
+            // Populate Modal
+            const dtzStar = row.getAttribute('data-dtz-star') === 'true';
+            document.getElementById('modalWord').innerHTML = (dtzStar ? '<span style="color:#fbbf24; margin-right:8px;">⭐</span>' : '') + word;
+            document.getElementById('modalTranslation').innerText = trans;
+            document.getElementById('modalWordType').innerText = level
+                ? 'Tipo de palabra: ' + wordType + ' | Nivel sugerido: ' + level
+                : 'Tipo de palabra: ' + wordType;
+            document.getElementById('modalExample').innerHTML = example + (exampleEs
+                ? `<div style="font-size: 0.9rem; color: var(--text-muted); font-style: italic; margin-top: 6px;">${exampleEs}</div>`
+                : '');
+
             // Inject Custom Explanation if available
             const explContainer = document.getElementById('modalExplanation');
             if (explanations[word]) {
@@ -1810,12 +1843,6 @@
 
         span.onclick = function () {
             modal.style.display = "none";
-        }
-
-        window.onclick = function (event) {
-            if (event.target == modal) {
-                modal.style.display = "none";
-            }
         }
 
         function toggleTheme() {
