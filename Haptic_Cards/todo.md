@@ -31,7 +31,7 @@ flowchart LR
 | :--- | :--- | :---: | :--- |
 | **M0: Arquitectura y Gobernanza** | Definir arquitectura de almacenamiento, licencias y separación del repo de GitHub Pages | 2 | Ninguna |
 | **M1: Alojamiento de Papers** | Completar metadatos, recopilar los 92 PDFs y alojarlos con inventario verificable | 5 | M0 |
-| **M2: Motor RAG Científico** | Parsear PDFs a Markdown, enriquecer con taxonomía, indexar (híbrido) y evaluar | 5 | M1 |
+| **M2: Extracción (`langextract`) & Motor RAG** | Parsear PDFs a Markdown, extraer specs estructuradas con `langextract`, indexar RAG híbrido y evaluar | 6 | M1 |
 | **M3: Servidor MCP** | Exponer tools, resources y prompts sobre el corpus háptico (local y remoto) | 5 | M2 |
 | **M4: Automatización e Integración** | Ingesta incremental de nuevos papers y búsqueda semántica opcional en la web | 2 | M3 |
 
@@ -102,9 +102,9 @@ flowchart LR
 
 ---
 
-## Milestone 2: Pipeline de Extracción y Motor RAG
+## Milestone 2: Extracción Estructurada (`langextract`) y Motor RAG
 
-**Objetivo:** Transformar los 92 PDFs científicos en un índice de recuperación híbrido de alta precisión, enriquecido con la taxonomía háptica y con trazabilidad exacta de página y sección.
+**Objetivo:** Transformar los 92 PDFs científicos en dos capas complementarias con trazabilidad exacta a la fuente: (1) una **base estructurada verificable** extraída con `google/langextract` y (2) un **índice RAG híbrido** para preguntas abiertas.
 
 ### Issue 2.1 — Extracción PDF → Markdown académico de alta fidelidad
 * **Labels:** `area:rag`, `type:pipeline`, `priority:p0`
@@ -114,35 +114,55 @@ flowchart LR
   - [ ] Inspección manual de muestra (al menos 10 papers variados de ACM/IEEE) confirmando correcta lectura de doble columna, tablas y referencias sin texto mezclado.
   - [ ] Exclusión o marcado explícito de la sección `References` para evitar ruido semántico en la búsqueda.
 
-### Issue 2.2 — Chunking semántico enriquecido con taxonomía de Haptic Cards
+### Issue 2.2 — Extracción de ficha técnica estructurada con `google/langextract` (Source Grounding)
+* **Labels:** `area:corpus`, `area:rag`, `type:pipeline`, `priority:p0`
+* **Descripción:** Configurar un pipeline en Python con [`google/langextract`](https://github.com/google/langextract) (con 2–3 ejemplos *few-shot* anotados manualmente) para extraer atributos estructurados uniformes de los 92 papers en formato JSON/JSONL, mapeando **cada dato al fragmento exacto** del texto original (*source grounding*) y generando la visualización HTML interactiva para auditoría humana.
+* **Esquema de campos a extraer (lista viva — se irá ampliando):**
+
+  | Campo (`key`) | Tipo / Unidad | Regla de extracción y *grounding* |
+  | :--- | :--- | :--- |
+  | `haptic_sensations_user_study` | `Sensation[]` (de las 10 canónicas) + `evidence_quote` | **Solo sensaciones demostradas empíricamente en el user study** (descartar sensaciones solo mencionadas como *future work*, motivación o hipótesis no evaluada). |
+  | `actuator` | `string[]` (tipo, modelo, cantidad) | Actuadores físicos empleados en el prototipo (ej. servo, motor DC/BLDC, voice coil, LRA, hélice, bomba neumática, Peltier). |
+  | `weight_grams` | `number \| null` (g) | Peso total del dispositivo sostenido en la mano normalizado a gramos (especificar si incluye o no tracker/batería/controlador comercial). |
+  | `force_newtons` | `number \| range \| null` (N) | Fuerza máxima o rango de fuerza en Newtons reportado en evaluación técnica (anotar aparte torque en `N·m` si aplica). |
+  | `user_study_participants` | `number \| object[] \| null` ($N$) | Número de participantes por estudio de usuario (si hay varios estudios, listar `N` por estudio, ej. piloto + evaluación principal). |
+  | `limitations` | `string[]` + `evidence_quote` | Limitaciones explícitas reportadas por los autores (peso, ruido, fatiga, latencia, rango de movimiento, seguridad, cableado, etc.). |
+
+* **Criterios de aceptación:**
+  - [ ] Esquema formal + 2–3 ejemplos *few-shot* validados sobre papers reales del catálogo.
+  - [ ] Extracción completa de los 92 papers en `extracted/device_specs.jsonl`, con `source_quote`, `char_offset` y `page` por atributo.
+  - [ ] Reporte HTML interactivo generado por `langextract` para revisión visual y validación manual de una muestra de al menos 15 papers.
+  - [ ] Campos no reportados en el paper quedan explícitamente en `null` (prohibido inferir o inventar valores).
+
+### Issue 2.3 — Chunking semántico enriquecido con taxonomía y specs de Haptic Cards
 * **Labels:** `area:rag`, `type:pipeline`, `priority:p0`
-* **Descripción:** Segmentar cada paper respetando la jerarquía de secciones (título + subtítulo como contexto prefijado en cada chunk, ~400–700 tokens con solapamiento controlado) e inyectar en cada chunk los metadatos estructurados de `src/data/devices.ts`: `slug`, `deviceName`, `family`, `category` (pattern), `submodalities`, `cutaneous`/`kinesthetic`, `auditScore`, `year`, `publication`, `doi`, `section`, `pageStart`, `pageEnd`.
+* **Descripción:** Segmentar cada paper respetando la jerarquía de secciones (título + subtítulo como contexto prefijado en cada chunk, ~400–700 tokens con solapamiento controlado) e inyectar en cada chunk los metadatos estructurados de `src/data/devices.ts` y de `langextract`: `slug`, `deviceName`, `family`, `category` (pattern), `submodalities`, `haptic_sensations_user_study`, `weight_grams`, `force_newtons`, `auditScore`, `year`, `publication`, `doi`, `section`, `pageStart`, `pageEnd`.
 * **Criterios de aceptación:**
   - [ ] Generación reproducible de `chunks.jsonl` con esquema tipado y validado.
   - [ ] Cada chunk conserva `pageStart`/`pageEnd` y ruta de sección (`e.g., "3. Hardware Design > 3.2 Actuation"`).
-  - [ ] Se genera además un "summary chunk" canónico por dispositivo combinando la ficha de `devices.ts` + Abstract del paper.
+  - [ ] Se genera además un "summary chunk" canónico por dispositivo combinando la ficha de `devices.ts` + extracción de `langextract` + Abstract del paper.
 
-### Issue 2.3 — Embeddings e índice de búsqueda híbrida (Vector + BM25 + Filtros)
+### Issue 2.4 — Embeddings e índice de búsqueda híbrida (Vector + BM25 + Filtros)
 * **Labels:** `area:rag`, `area:infra`, `priority:p0`
 * **Descripción:** Calcular embeddings para todos los chunks (p. ej. `text-embedding-3-large`, `gemini-embedding-001` o modelo local `BAAI/bge-m3`) e indexarlos en una base vectorial con soporte de búsqueda híbrida y filtrado por metadatos (p. ej. **Qdrant**, **LanceDB** o **SQLite-vec + FTS5** para despliegue ligero sin servidor externo).
 * **Criterios de aceptación:**
   - [ ] Índice híbrido operativo combinando similitud coseno + BM25 (RRF / Reciprocal Rank Fusion).
-  - [ ] Soporte de filtros combinables: `family`, `category`, `sensations[]`, `minVersatilityScore`, `yearRange`, `deviceSlug`.
+  - [ ] Soporte de filtros combinables: `family`, `category`, `sensations[]` (catálogo o demostradas en user study), `maxWeightGrams`, `minForceNewtons`, `minVersatilityScore`, `yearRange`, `deviceSlug`.
   - [ ] Tiempo de consulta p95 < 300 ms sobre el corpus completo de 92 papers.
 
-### Issue 2.4 — Capa de Retrieval, Reranking y Grounding de citas
+### Issue 2.5 — Capa de Retrieval, Reranking y Grounding de citas
 * **Labels:** `area:rag`, `type:feature`, `priority:p1`
 * **Descripción:** Construir el módulo de consulta `retrieve(query, filters, topK)` que ejecute búsqueda híbrida, aplique reranking (p. ej. cross-encoder o Cohere/Jina Rerank), expanda contexto adyacente si un chunk queda cortado, y devuelva pasajes estructurados listos para citación verificable (`[DeviceName, Year, p. X, DOI]`).
 * **Criterios de aceptación:**
   - [ ] API interna tipada que retorna pasajes con score, metadatos completos, sección y rango de páginas.
   - [ ] Regla de abstención: si el score máximo cae bajo el umbral calibrado, devolver resultado vacío/baja confianza en lugar de forzar contexto irrelevante.
 
-### Issue 2.5 — Benchmark y evaluación automatizada del RAG
+### Issue 2.6 — Benchmark y evaluación automatizada del RAG y de `langextract`
 * **Labels:** `area:rag`, `type:eval`, `priority:p1`
-* **Descripción:** Crear un conjunto de evaluación (*golden dataset*) de 30–40 preguntas reales de investigación háptica (búsqueda de especificaciones, comparativas entre mecanismos, preguntas sobre limitaciones o estudios de usuario, preguntas negativas fuera del corpus) y medir calidad de recuperación.
+* **Descripción:** Crear un conjunto de evaluación (*golden dataset*) de 30–40 preguntas reales de investigación háptica (búsqueda de especificaciones, comparativas entre mecanismos, preguntas sobre limitaciones o estudios de usuario, preguntas negativas fuera del corpus) y medir tanto la precisión de los campos extraídos con `langextract` como la calidad de recuperación del RAG.
 * **Criterios de aceptación:**
   - [ ] Dataset versionado (`eval/golden_qa.json`) con preguntas, `expected_devices`, `expected_pages` y respuestas de referencia.
-  - [ ] Script de evaluación que reporte `Recall@5`, `MRR`, precisión de filtros y tasa de citas correctas.
+  - [ ] Script de evaluación que reporte `Recall@5`, `MRR`, precisión de filtros, exactitud de extracción `langextract` y tasa de citas correctas.
   - [ ] Umbral mínimo alcanzado: `Recall@5 >= 0.85` antes de pasar a M3.
 
 ---
@@ -155,11 +175,12 @@ flowchart LR
 * **Labels:** `area:mcp`, `type:docs`, `priority:p0`
 * **Descripción:** Definir con precisión los esquemas JSON (Zod / Pydantic) de todas las capacidades expuestas por el servidor `haptic-cards-mcp`:
   * **Tools:**
-    1. `search_papers`: Búsqueda semántica/híbrida con filtros (`query`, `family`, `pattern`, `sensations`, `minScore`, `yearFrom`, `yearTo`, `topK`).
-    2. `get_device_profile`: Devuelve ficha completa de `devices.ts` + abstract + metadatos del paper por `slug` o nombre.
-    3. `compare_devices`: Recupera evidencia paralela de 2 a 5 dispositivos sobre ejes específicos (actuación, fuerza/torque, peso, sensaciones, limitaciones, estudio de usuario).
-    4. `get_paper_section`: Lee el texto completo de una sección o rango de páginas de un paper específico (`slug`, `section` o `pageStart..pageEnd`).
-    5. `list_taxonomy`: Lista las 5 familias, 21 patrones, 10 sensaciones y conteo de dispositivos por categoría.
+    1. `search_papers`: Búsqueda semántica/híbrida con filtros (`query`, `family`, `pattern`, `sensations`, `maxWeightGrams`, `minForceNewtons`, `minScore`, `yearFrom`, `yearTo`, `topK`).
+    2. `get_device_profile`: Devuelve ficha completa de `devices.ts` + specs extraídas con `langextract` (con citas de origen) + abstract y metadatos del paper por `slug` o nombre.
+    3. `compare_devices`: Compara de 2 a 5 dispositivos combinando datos estructurados de `langextract` (actuador, peso en g, fuerza en N, sensaciones demostradas en user study, $N$ participantes, limitaciones) con evidencia RAG.
+    4. `filter_devices_by_specs`: Consulta estructurada exacta sobre `device_specs.jsonl` (p. ej. peso máximo, fuerza mínima, sensaciones demostradas en user study, tipo de actuador).
+    5. `get_paper_section`: Lee el texto completo de una sección o rango de páginas de un paper específico (`slug`, `section` o `pageStart..pageEnd`).
+    6. `list_taxonomy`: Lista las 5 familias, 21 patrones, 10 sensaciones y conteo de dispositivos por categoría.
   * **Resources:**
     * `haptic://catalog/devices` (catálogo estructurado de los 92 dispositivos)
     * `haptic://taxonomy` (familias, patrones y sensaciones)
@@ -182,9 +203,9 @@ flowchart LR
 
 ### Issue 3.3 — Implementar Tools, Resources y Prompts conectados al motor RAG
 * **Labels:** `area:mcp`, `area:rag`, `type:feature`, `priority:p0`
-* **Descripción:** Conectar cada tool y resource al catálogo estructurado (`devices.ts`) y al motor RAG de M2, garantizando respuestas estructuradas con citas verificables (`device`, `year`, `doi`, `section`, `page`, `excerpt`).
+* **Descripción:** Conectar cada tool y resource al catálogo estructurado (`devices.ts`), la base extraída con `langextract` (`device_specs.jsonl`) y el motor RAG de M2, garantizando respuestas estructuradas con citas verificables (`device`, `year`, `doi`, `section`, `page`, `excerpt`).
 * **Criterios de aceptación:**
-  - [ ] Los 5 tools, 4 resources y 2 prompts implementados y tipados.
+  - [ ] Los 6 tools, 4 resources y 2 prompts implementados y tipados.
   - [ ] Validación estricta de argumentos con mensajes de error claros y accionables (p. ej. sugerir `slug` cercano si un dispositivo no existe).
   - [ ] Verificación de que `compare_devices` y `search_papers` siempre incluyen DOI y página de origen.
 
