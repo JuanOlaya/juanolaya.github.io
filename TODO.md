@@ -89,3 +89,5 @@ Este documento recopila los proyectos retirados temporalmente de la sección de 
   - [ ] Hacer un curso de **GitHub Actions** para entender bien cómo GitHub levanta una máquina virtual temporal por cada issue (runners efímeros, triggers por evento/etiqueta, secretos y automatización de flujos/agentes).
 * **NVIDIA NemoClaw (`https://github.com/NVIDIA/NemoClaw`)**
   - [ ] Evaluar y probar **NVIDIA NemoClaw** sobre **WSL 2 (Ubuntu)** para ejecutar agentes autónomos (OpenClaw, Hermes o LangChain Deep Agents) dentro de sandboxes aislados con **NVIDIA OpenShell**, políticas de red e inferencia gestionada.
+* **Mapa de Proyectos, Skills y Plugins** *(registrado `2026-12-05`)*
+  - [ ] Hacer un resumen de todos mis proyectos (`juanolaya.github.io`, `MemoDeutsch`, `Casa Latinoamericana`, `Doña Sandra`, `Haptic Controller Cards`, `Canvoard`, `PixelGrid`, etc.) y mapear qué **skills**, **plugins MCP** o **herramientas** (de `_references/INVENTARIO.md` y del Marketplace) necesita cada uno.
