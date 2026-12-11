@@ -2513,15 +2513,63 @@
             { title: 'Gegenwart', translation: '(presente)', level: 'A1-B1', colorMain: 'color-mix(in srgb, var(--info) 18%, var(--surface))', badge: 'GEGENWART', words: ['jetzt', 'heute', 'gerade', 'sofort', 'bald', 'noch', 'mittlerweile'] },
             { title: 'Abfolge', translation: '(secuencia)', level: 'A1-A2', colorMain: 'color-mix(in srgb, var(--info) 18%, var(--surface))', badge: 'ABFOLGE', words: ['gestern', 'morgen', 'dann', 'danach', 'später', 'zuerst', 'zuletzt'] },
             { title: 'Wandel', translation: '(cambio/frecuencia)', level: 'A1-A2', colorMain: 'color-mix(in srgb, var(--info) 18%, var(--surface))', badge: 'WANDEL', words: ['schon', 'bereits', 'früher', 'immer', 'nie', 'oft', 'manchmal'] },
-            { title: 'Frequenz', translation: '(ritmo/rutina)', level: 'A2-B1', colorMain: 'color-mix(in srgb, var(--link-visited) 18%, var(--surface))', badge: 'FREQUENZ', words: ['normalerweise', 'regelmäßig', 'jedenfalls', 'sowieso', 'lieber', 'gern'] },
-            { title: 'Raum', translation: '(ubicación)', level: 'A1', colorMain: 'color-mix(in srgb, var(--danger) 10%, var(--surface))', badge: 'RAUM', words: ['hier', 'dort', 'da', 'oben', 'unten', 'überall'] },
-            { title: 'Umgebung', translation: '(entorno)', level: 'A1-B1', colorMain: 'color-mix(in srgb, var(--danger) 18%, var(--surface))', badge: 'POSITION', words: ['draußen', 'drinnen', 'nebenan', 'unterwegs', 'zurück'] },
-            { title: 'Grad & Fokus', translation: '(grado/enfoque)', level: 'A1-B1', colorMain: 'color-mix(in srgb, var(--accent) 18%, var(--surface))', badge: 'GRAD', words: ['sehr', 'fast', 'ganz', 'einfach', 'wirklich', 'nur', 'auch'] },
-            { title: 'Haltung', translation: '(actitud/opinión)', level: 'A1-B1', colorMain: 'color-mix(in srgb, var(--success) 18%, var(--surface))', badge: 'HALTUNG', words: ['nat\u00fcrlich', 'leider', 'vielleicht', 'wahrscheinlich', 'eigentlich', 'zusammen', 'überhaupt'] },
-            { title: 'Verbindung', translation: '(conectores)', level: 'A2-B1', colorMain: 'color-mix(in srgb, var(--accent) 18%, var(--surface))', badge: 'LOGIK', words: ['allerdings', 'trotzdem', 'dennoch', 'n\u00e4mlich', 'außerdem', 'schlie\u00dflich', 'doch'] },
             { title: 'Kausal', translation: '(causalidad)', level: 'A1-B1', colorMain: 'color-mix(in srgb, var(--accent) 18%, var(--surface))', badge: 'KAUSAL', words: ['also', 'deshalb', 'deswegen', 'sonst'] },
+            { title: 'Verbindung', translation: '(conectores)', level: 'A2-B1', colorMain: 'color-mix(in srgb, var(--accent) 18%, var(--surface))', badge: 'LOGIK', words: ['allerdings', 'trotzdem', 'dennoch', 'n\u00e4mlich', 'außerdem', 'schlie\u00dflich', 'doch'] },
+            { title: 'Haltung', translation: '(actitud/opinión)', level: 'A1-B1', colorMain: 'color-mix(in srgb, var(--success) 18%, var(--surface))', badge: 'HALTUNG', words: ['nat\u00fcrlich', 'leider', 'vielleicht', 'wahrscheinlich', 'eigentlich', 'zusammen', 'überhaupt'] },
+            { title: 'Frequenz', translation: '(ritmo/rutina)', level: 'A2-B1', colorMain: 'color-mix(in srgb, var(--link-visited) 18%, var(--surface))', badge: 'FREQUENZ', words: ['normalerweise', 'regelmäßig', 'jedenfalls', 'sowieso', 'lieber', 'gern'] },
+            { title: 'Umgebung', translation: '(entorno)', level: 'A1-B1', colorMain: 'color-mix(in srgb, var(--danger) 18%, var(--surface))', badge: 'POSITION', words: ['draußen', 'drinnen', 'nebenan', 'unterwegs', 'zurück'] },
+            { title: 'Raum', translation: '(ubicación)', level: 'A1', colorMain: 'color-mix(in srgb, var(--danger) 10%, var(--surface))', badge: 'RAUM', words: ['hier', 'dort', 'da', 'oben', 'unten', 'überall'] },
+            { title: 'Grad & Fokus', translation: '(grado/enfoque)', level: 'A1-B1', colorMain: 'color-mix(in srgb, var(--accent) 18%, var(--surface))', badge: 'GRAD', words: ['sehr', 'fast', 'ganz', 'einfach', 'wirklich', 'nur', 'auch'] },
             { title: 'Bezug', translation: '(pronominales)', level: 'A2-B1', colorMain: 'color-mix(in srgb, var(--info) 10%, var(--surface))', badge: 'PRONOMINAL', words: ['dazu', 'damit', 'darauf', 'davon', 'darüber', 'dafür', 'dagegen'] }
         ];
+
+        // 35 Adverbios más cruciales para DTZ B1 (sincronizados con la versión PDF)
+        const dtzKeyNotes = {
+            // Kausal & Verbindung (Conectores imprescindibles)
+            "deshalb": { emoji: "✍️🗣️", tip: "Causa en cartas y oral", ex_de: "Ich bin krank, deshalb bleibe ich zu Hause.", ex_es: "Estoy enfermo, por eso me quedo en casa." },
+            "deswegen": { emoji: "✍️", tip: "Justificar ausencias en notas", ex_de: "Mein Kind ist krank, deswegen komme ich nicht.", ex_es: "Mi hijo está enfermo, por eso no voy." },
+            "also": { emoji: "🗣️", tip: "Resumir acuerdos al hablar", ex_de: "Also, wir treffen uns um zehn Uhr.", ex_es: "Entonces, nos vemos a las diez." },
+            "sonst": { emoji: "📖🗣️", tip: "Condiciones en avisos (o si no)", ex_de: "Zahlen Sie bitte, sonst gibt es Mahngebühren.", ex_es: "Pague por favor, o si no habrá recargo." },
+            "trotzdem": { emoji: "✍️🗣️", tip: "Concesivo clave B1", ex_de: "Es regnet, trotzdem gehe ich spazieren.", ex_es: "Llueve, pero aun así salgo a caminar." },
+            "außerdem": { emoji: "✍️📖", tip: "Sumar puntos en la carta / leer avisos", ex_de: "Ich bin fleißig und lerne außerdem gern.", ex_es: "Soy aplicado y además me gusta aprender." },
+            "allerdings": { emoji: "📖🗣️", tip: "Matizar opiniones / contratos", ex_de: "Die Wohnung ist schön, allerdings teuer.", ex_es: "El piso es bonito, aunque ciertamente caro." },
+            "schließlich": { emoji: "🗣️", tip: "Concluir relato al hablar", ex_de: "Schließlich habe ich die Prüfung geschafft.", ex_es: "Al final aprobé el examen." },
+            "doch": { emoji: "🗣️", tip: "Invitar cordialmente", ex_de: "Komm doch bitte rein!", ex_es: "¡Entra por favor!" },
+
+            // Temporales esenciales
+            "jetzt": { emoji: "✍️🗣️", tip: "Situación presente en mensajes", ex_de: "Ich habe jetzt Zeit für Sie.", ex_es: "Ahora tengo tiempo para usted." },
+            "heute": { emoji: "✍️🗣️", tip: "Fijar citas para el mismo día", ex_de: "Heute kann ich leider nicht kommen.", ex_es: "Hoy lamentablemente no puedo ir." },
+            "gestern": { emoji: "🗣️✍️", tip: "Hechos pasados en reclamos", ex_de: "Gestern war die Heizung kaputt.", ex_es: "Ayer la calefacción estaba rota." },
+            "morgen": { emoji: "✍️🗣️", tip: "Proponer y confirmar citas", ex_de: "Morgen um 9 Uhr passt es mir gut.", ex_es: "Mañana a las 9 me viene bien." },
+            "bald": { emoji: "✍️", tip: "Despedida en cartas y emails", ex_de: "Schreib mir bitte bald!", ex_es: "¡Escríbeme pronto, por favor!" },
+            "sofort": { emoji: "📖✍️", tip: "Urgencias en notas y avisos", ex_de: "Bitte rufen Sie mich sofort an.", ex_es: "Por favor llámeme de inmediato." },
+            "dann": { emoji: "🗣️", tip: "Secuencia al relatar un día", ex_de: "Erst lerne ich, dann koche ich.", ex_es: "Primero estudio, luego cocino." },
+            "danach": { emoji: "🗣️", tip: "Describir el siguiente paso", ex_de: "Wir essen, danach gehen wir spazieren.", ex_es: "Comemos, después vamos a pasear." },
+            "später": { emoji: "🗣️✍️", tip: "Pedir cambio de hora", ex_de: "Können wir uns später treffen?", ex_es: "¿Podemos vernos más tarde?" },
+            "zuerst": { emoji: "🗣️", tip: "Empezar una explicación oral", ex_de: "Zuerst möchte ich mich vorstellen.", ex_es: "Primero quisiera presentarme." },
+            "zuletzt": { emoji: "🗣️", tip: "Terminar la presentación", ex_de: "Zuletzt danke ich für Ihre Aufmerksamkeit.", ex_es: "Por último agradezco su atención." },
+            "schon": { emoji: "📖👂", tip: "Acción ya realizada / confirmada", ex_de: "Ich habe den Brief schon abgeschickt.", ex_es: "Ya he enviado la carta." },
+            "noch": { emoji: "✍️🗣️", tip: "Acción pendiente o incompleta", ex_de: "Ich brauche noch etwas Zeit.", ex_es: "Todavía necesito algo de tiempo." },
+            "immer": { emoji: "🗣️", tip: "Rutinas en la presentación personal", ex_de: "Ich stehe immer um 7 Uhr auf.", ex_es: "Siempre me levanto a las 7." },
+            "oft": { emoji: "🗣️", tip: "Hablar de tiempo libre", ex_de: "Am Wochenende fahre ich oft Rad.", ex_es: "El fin de semana monto a menudo en bici." },
+            "nie": { emoji: "🗣️", tip: "Negación rotunda", ex_de: "Ich esse nie Fleisch.", ex_es: "Nunca como carne." },
+
+            // Modal, Opinión y Actitud
+            "leider": { emoji: "✍️🗣️", tip: "Disculparse y cancelar citas", ex_de: "Leider muss ich unseren Termin absagen.", ex_es: "Lamentablemente tengo que cancelar nuestra cita." },
+            "vielleicht": { emoji: "🗣️", tip: "Hacer propuestas al compañero", ex_de: "Vielleicht können wir einen Kuchen backen?", ex_es: "¿Quizás podamos hornear un pastel?" },
+            "eigentlich": { emoji: "🗣️", tip: "Matizar respuestas al hablar (en realidad)", ex_de: "Eigentlich habe ich heute keine Zeit.", ex_es: "En realidad hoy no tengo tiempo." },
+            "natürlich": { emoji: "🗣️", tip: "Aceptar con amabilidad", ex_de: "Natürlich helfe ich dir gern.", ex_es: "Por supuesto te ayudo con gusto." },
+            "wirklich": { emoji: "🗣️", tip: "Reaccionar en el diálogo", ex_de: "Das ist wirklich eine gute Idee!", ex_es: "¡De verdad es una buena idea!" },
+
+            // Frecuencia & Preferencia
+            "gern": { emoji: "🗣️✍️", tip: "Aceptar planes con entusiasmo", ex_de: "Ich komme sehr gern zur Party.", ex_es: "Voy con mucho gusto a la fiesta." },
+            "lieber": { emoji: "🗣️", tip: "Elegir otra opción al acordar", ex_de: "Ich trinke lieber Tee als Kaffee.", ex_es: "Prefiero tomar té que café." },
+            "normalerweise": { emoji: "🗣️", tip: "Describir costumbres típicas", ex_de: "Normalerweise fahre ich mit dem Bus.", ex_es: "Normalmente voy en autobús." },
+
+            // Local
+            "hier": { emoji: "🗣️📖", tip: "Señalar fotos o planos", ex_de: "Hier im Bild sieht man einen Park.", ex_es: "Aquí en la imagen se ve un parque." },
+            "unterwegs": { emoji: "👂✍️", tip: "Avisar retraso por mensaje de voz", ex_de: "Ich stehe im Stau, bin noch unterwegs.", ex_es: "Estoy en un atasco, sigo en camino." }
+        };
 
         const modalParticlesGroup = {
             title: 'Modalpartikeln',
@@ -2810,7 +2858,10 @@
             // Only show speaker icon for the first item in the chunk (index === 0)
             const speakerIcon = index === 0 ? '<span class="audio-icon">🔊</span>' : '';
 
-            const starIcon = adv.dtz_star ? '<span class="dtz-star" title="Esencial para examen DTZ B1" style="color: var(--accent-text); margin-right: 4px; cursor: help; font-size: 0.9em;">⭐</span>' : '';
+            const keyData = dtzKeyNotes[adv.word];
+            const starIcon = keyData
+                ? `<span class="dtz-star" title="${keyData.emoji} ${keyData.tip}" style="color: var(--accent-text); margin-right: 4px; cursor: help; font-size: 0.9em;">⭐</span>`
+                : '';
             return `
             <tr onclick="openModal('${adv.word}', '${group.badge}')" style="cursor:pointer; transition: background-color 0.2s;">
                 <td>
@@ -2983,8 +3034,9 @@
             document.getElementById('modalCategory').textContent = foundGroup.title;
             modalHeader.style.backgroundColor = foundGroup.colorMain;
 
+            const keyData = dtzKeyNotes[foundAdverb.word];
             document.getElementById('modalEmoji').textContent = foundAdverb.emoji;
-            document.getElementById('modalWord').innerHTML = (foundAdverb.dtz_star ? '<span style="color:var(--accent-text); margin-right:8px;">⭐</span>' : '') + foundAdverb.word;
+            document.getElementById('modalWord').innerHTML = (keyData ? '<span style="color:var(--accent-text); margin-right:8px;" title="Adverbio clave DTZ B1">⭐</span>' : '') + foundAdverb.word;
 
             const levelBadge = document.getElementById('modalLevel');
             if (foundAdverb.level) {
@@ -2995,20 +3047,29 @@
             }
             document.getElementById('modalTranslation').textContent = foundAdverb.spanish;
             const usageNote = document.getElementById('modalUsageNote');
+            const notes = [];
+            if (keyData) {
+                notes.push(`⭐ DTZ Clave · ${keyData.emoji} ${keyData.tip}`);
+            }
             if (adjectiveLikeWords.has(foundAdverb.word)) {
-                usageNote.textContent = 'Tambi\u00e9n puede funcionar como adjetivo seg\u00fan la estructura.';
+                notes.push('Tambi\u00e9n puede funcionar como adjetivo seg\u00fan la estructura.');
+            }
+            if (notes.length > 0) {
+                usageNote.innerHTML = notes.join('<br>');
                 usageNote.style.display = 'block';
             } else {
                 usageNote.style.display = 'none';
                 usageNote.textContent = '';
             }
-            document.getElementById('modalExampleDe').textContent = foundAdverb.example_de;
-            document.getElementById('modalExampleEs').textContent = foundAdverb.example_es;
+            const exampleDe = (keyData && keyData.ex_de) ? keyData.ex_de : foundAdverb.example_de;
+            const exampleEs = (keyData && keyData.ex_es) ? keyData.ex_es : foundAdverb.example_es;
+            document.getElementById('modalExampleDe').textContent = exampleDe;
+            document.getElementById('modalExampleEs').textContent = exampleEs;
 
             // TTS Handlers
             document.getElementById('modalWord').onclick = () => speak(foundAdverb.word);
             document.getElementById('modalEmoji').onclick = () => speak(foundAdverb.word);
-            document.getElementById('modalExampleBox').onclick = () => speak(foundAdverb.example_de);
+            document.getElementById('modalExampleBox').onclick = () => speak(exampleDe);
 
             // Show
             modal.style.display = 'flex';
