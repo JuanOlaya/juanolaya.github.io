@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.17.0](https://github.com/JuanOlaya/juanolaya.github.io/compare/v0.16.0...v0.17.0) (2026-12-13)
+
+
+### Features
+
+* **verbs:** add erkennen to B2.1 group 3 (Analyse) and regenerate verbs_index ([5b4848f](https://github.com/JuanOlaya/juanolaya.github.io/commit/5b4848f42071b6c191b2d2bd8e077cc9b4f31355))
+
+
+### Bug Fixes
+
+* **konjunktionen:** remove stray closing div and restore openWordModal script in DTZ B1 page ([162c25a](https://github.com/JuanOlaya/juanolaya.github.io/commit/162c25ad56ceb5cdee4f93283cb5e824c99a07bf))
+
 ## [0.16.0](https://github.com/JuanOlaya/juanolaya.github.io/compare/v0.15.0...v0.16.0) (2026-12-01)
 
 
